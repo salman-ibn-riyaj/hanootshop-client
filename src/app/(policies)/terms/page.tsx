@@ -1,0 +1,1 @@
+export default function TermsPage() { return <main className="mx-auto max-w-3xl px-4 py-10"><h1 className="text-3xl font-bold">Terms and Conditions</h1><p className="mt-5">By placing an order, you agree to these store terms and applicable delivery policies.</p></main>; }

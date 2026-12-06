@@ -1,0 +1,1 @@
+export default function ShippingPolicyPage() { return <main className="mx-auto max-w-3xl px-4 py-10"><h1 className="text-3xl font-bold">Shipping Policy</h1><p className="mt-5">Inside Dhaka ৳60 and outside Dhaka ৳120, with configurable free-shipping thresholds.</p></main>; }

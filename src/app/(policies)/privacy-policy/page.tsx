@@ -1,0 +1,1 @@
+export default function PrivacyPolicyPage() { return <main className="mx-auto max-w-3xl px-4 py-10"><h1 className="text-3xl font-bold">Privacy Policy</h1><p className="mt-5">We use account and order information only to provide and improve our shopping services.</p></main>; }
