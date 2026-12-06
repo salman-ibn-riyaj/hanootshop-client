@@ -30,8 +30,11 @@ export async function getStaffRole(): Promise<StaffRole | null> {
 }
 
 export async function requireStaffRole(allowedRoles: StaffRole[], fallback: string) {
-  const role = await getStaffRole();
-  if (!role) redirect("/login");
+  const sessionRole = await getSessionRole();
+  if (!sessionRole) redirect("/login");
+  if (sessionRole === "user") redirect("/?notice=staff-dashboard");
+  if (!staffRoles.includes(sessionRole as StaffRole)) redirect("/");
+  const role = sessionRole as StaffRole;
   if (!allowedRoles.includes(role)) redirect(fallback);
   return role;
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { OrderCountBadge } from "./order-count-badge";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { SignOutButton } from "@/components/sign-out-button";
 import type { StaffRole } from "@/lib/dashboard";
 
 type DashboardArea = "moderator" | "agent" | "admin" | "superadmin";
@@ -79,20 +81,20 @@ export function RoleDashboardShell({
   );
 
   return (
-    <main className="grid min-h-screen bg-[#FAFAFA] text-zinc-900 transition-colors duration-300 md:grid-cols-[260px_1fr] dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="grid min-h-screen bg-background text-foreground transition-colors duration-300 md:grid-cols-[260px_1fr]">
       {/* SIDEBAR NAVIGATION */}
-      <aside className="flex flex-col border-b border-zinc-200/80 bg-white md:sticky md:top-0 md:h-screen md:border-r md:border-b-0 dark:border-zinc-800 dark:bg-zinc-950">
+      <aside className="flex flex-col border-b border-border bg-sidebar text-sidebar-foreground md:sticky md:top-0 md:h-screen md:border-r md:border-b-0">
         {/* Workspace Header */}
-        <div className="border-b border-zinc-200/80 px-5 py-5 dark:border-zinc-800">
+        <div className="border-b border-sidebar-border px-5 py-5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               Control Panel
             </span>
-            <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-100/80 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-amber-300">
+            <span className="inline-flex items-center rounded-full border border-sidebar-border bg-sidebar-accent px-2.5 py-0.5 text-[11px] font-semibold capitalize text-sidebar-accent-foreground">
               {role}
             </span>
           </div>
-          <strong className="mt-1.5 block text-base font-bold tracking-tight text-zinc-900 dark:text-white">
+          <strong className="mt-1.5 block text-base font-bold tracking-tight text-sidebar-foreground">
             {titles[area]}
           </strong>
         </div>
@@ -118,11 +120,11 @@ export function RoleDashboardShell({
                     <Link
                       key={link.label}
                       href={`${base}${link.path}`}
-                      className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition-all duration-150 hover:bg-zinc-100/90 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
+                      className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-sidebar-foreground/75 transition-all duration-150 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                     >
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-zinc-300 transition-colors group-hover:bg-amber-500 dark:bg-zinc-700 dark:group-hover:bg-amber-400"
+                        className="h-1.5 w-1.5 rounded-full bg-sidebar-border transition-colors group-hover:bg-primary"
                       />
                       <span className="truncate">{link.label}</span>
                       {link.orders && <OrderCountBadge />}
@@ -135,10 +137,10 @@ export function RoleDashboardShell({
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="hidden border-t border-zinc-200/80 px-5 py-4 md:block dark:border-zinc-800">
+        <div className="border-t border-sidebar-border px-5 py-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-amber-400"
+            className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <svg
               className="h-3.5 w-3.5"
@@ -160,28 +162,33 @@ export function RoleDashboardShell({
 
       {/* MAIN WORKSPACE CONTENT */}
       <section className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-zinc-200/80 bg-white/80 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8 dark:border-zinc-800 dark:bg-zinc-950/80">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background/90 px-4 py-3.5 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-sm">
-            <span className="hidden text-zinc-400 sm:inline dark:text-zinc-500">
+            <span className="hidden text-muted-foreground sm:inline">
               Workspace
             </span>
-            <span className="hidden text-zinc-300 sm:inline dark:text-zinc-700">
+            <span className="hidden text-border sm:inline">
               /
             </span>
-            <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+            <span className="font-semibold text-foreground">
               {titles[area]}
             </span>
           </div>
 
+          <div className="flex items-center gap-2">
           {area !== "moderator" && (
             <Link
               href={`${base}/orders`}
-              className="inline-flex items-center gap-2.5 rounded-full border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-white dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+              className="inline-flex items-center gap-2.5 rounded-full border border-border bg-muted px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
             >
               <span>New Orders</span>
               <OrderCountBadge />
             </Link>
           )}
+            <ThemeToggle />
+            <Link href="/" className="hidden rounded-lg border border-border px-3 py-2 text-sm sm:inline-flex">Back to store</Link>
+            <SignOutButton className="rounded-lg border border-border px-3 py-2 text-sm text-destructive hover:bg-accent" />
+          </div>
         </header>
 
         <div className="flex-1">{children}</div>

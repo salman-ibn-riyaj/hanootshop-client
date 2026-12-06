@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { apiGet } from "@/lib/api";
-import { AddToCart } from "@/components/add-to-cart";
-import { WishlistButton } from "@/components/wishlist-button";
+import { ProductCardActions } from "@/components/product-card-actions";
 import { CompareButton } from "@/components/compare-button";
 import { RecentlyViewed } from "@/components/recently-viewed";
 import { ReviewForm } from "@/components/review-form";
@@ -14,6 +13,8 @@ type Variant = {
   color: string | null;
   stock: number;
   priceOverride: string | null;
+  storage?: string | null;
+  isDefault?: boolean;
 };
 
 type ImageRecord = {
@@ -31,6 +32,7 @@ type Product = {
   salePrice: string | null;
   images: ImageRecord[];
   variants: Variant[];
+  allowBackorder: boolean;
 };
 
 export default async function ProductPage({
@@ -47,11 +49,10 @@ export default async function ProductPage({
   const hasSale =
     product.salePrice != null &&
     Number(product.salePrice) < Number(product.basePrice);
-  const primaryVariant = product.variants[0];
   const primaryImage = product.images[0];
 
   return (
-    <main className="min-h-screen bg-[#FAFAFA] p-4 text-zinc-900 transition-colors duration-300 sm:p-6 lg:p-8 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="min-h-screen bg-background p-4 text-foreground transition-colors duration-300 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-10">
         <RecentlyViewed slug={product.slug} />
 
@@ -68,7 +69,7 @@ export default async function ProductPage({
                 "@type": "Offer",
                 priceCurrency: "BDT",
                 price: String(price),
-                availability: "https://schema.org/InStock",
+                availability: product.allowBackorder || product.variants.some((variant) => variant.stock > 0) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
               },
             }),
           }}
@@ -77,7 +78,7 @@ export default async function ProductPage({
         {/* PRODUCT GRID */}
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Image */}
-          <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.04)] dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
             <Image
               src={
                 primaryImage?.url ??
@@ -101,13 +102,13 @@ export default async function ProductPage({
             <span className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               Product
             </span>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {product.name}
             </h1>
 
             {/* Price */}
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
-              <p className="text-2xl font-bold tabular-nums text-zinc-900 dark:text-white">
+              <p className="text-2xl font-bold tabular-nums text-foreground">
                 ৳{Number(price).toLocaleString("en-BD")}
               </p>
               {hasSale && (
@@ -119,7 +120,7 @@ export default async function ProductPage({
 
             {/* Description */}
             {product.description && (
-              <p className="mt-6 whitespace-pre-wrap text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="mt-6 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
                 {product.description}
               </p>
             )}
@@ -127,19 +128,19 @@ export default async function ProductPage({
             {/* Variants */}
             {product.variants.length > 0 && (
               <div className="mt-8">
-                <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   Available variants
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {product.variants.map((variant) => (
                     <span
                       key={variant.id}
-                      className="inline-flex items-center gap-2 rounded-xl border border-zinc-200/90 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 shadow-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300"
+                      className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-sm font-medium text-card-foreground shadow-sm"
                     >
                       <span>
-                        {variant.color ?? variant.size ?? variant.sku}
+                        {variant.color ?? variant.size ?? variant.storage ?? variant.sku}
                       </span>
-                      <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                      <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
                         {variant.stock} left
                       </span>
                     </span>
@@ -150,21 +151,14 @@ export default async function ProductPage({
 
             {/* Actions */}
             <div className="mt-8 space-y-3">
-              {primaryVariant && (
-                <AddToCart
-                  variantId={primaryVariant.id}
-                  productId={product.id}
-                  name={product.name}
-                  price={Number(
-                    primaryVariant.priceOverride ??
-                      product.salePrice ??
-                      product.basePrice
-                  )}
-                />
-              )}
-
+              <ProductCardActions
+                productId={product.id}
+                name={product.name}
+                price={price}
+                variants={product.variants}
+                allowBackorder={product.allowBackorder}
+              />
               <div className="flex flex-wrap gap-2">
-                <WishlistButton productId={product.id} />
                 <CompareButton
                   product={{
                     id: product.id,
@@ -180,22 +174,22 @@ export default async function ProductPage({
         </div>
 
         {/* Reviews section */}
-        <section className="space-y-6 border-t border-zinc-200/80 pt-10 dark:border-zinc-800">
+        <section className="space-y-6 border-t border-border pt-10">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               Customer Feedback
             </span>
-            <h2 className="mt-1 text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-foreground">
               Reviews
             </h2>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.04)] dark:border-zinc-800 dark:bg-zinc-900/70">
-              <div className="border-b border-zinc-100 bg-zinc-50/70 px-5 py-3.5 dark:border-zinc-800/80 dark:bg-zinc-900">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+              <div className="border-b border-border bg-muted px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  <strong className="text-sm font-bold tracking-tight text-zinc-900 dark:text-amber-300">
+                  <strong className="text-sm font-bold tracking-tight text-foreground">
                     Write a review
                   </strong>
                 </div>
@@ -205,11 +199,11 @@ export default async function ProductPage({
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.04)] dark:border-zinc-800 dark:bg-zinc-900/70">
-              <div className="border-b border-zinc-100 bg-zinc-50/70 px-5 py-3.5 dark:border-zinc-800/80 dark:bg-zinc-900">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+              <div className="border-b border-border bg-muted px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  <strong className="text-sm font-bold tracking-tight text-zinc-900 dark:text-amber-300">
+                  <strong className="text-sm font-bold tracking-tight text-foreground">
                     Customer reviews
                   </strong>
                 </div>

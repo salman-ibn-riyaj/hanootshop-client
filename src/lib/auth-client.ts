@@ -1,6 +1,6 @@
 "use client";
 
-import { createAuthClient } from "better-auth/client";
+import { createAuthClient } from "better-auth/react";
 import { adminClient } from "better-auth/client/plugins";
 import { accessControl, roles } from "./permissions";
 

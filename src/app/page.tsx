@@ -12,7 +12,8 @@ type Product = {
   salePrice: string | null;
 };
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
+  const { notice } = await searchParams;
   const [categoriesRes, collectionsRes, productsRes] = await Promise.all([
     apiGet<Category[]>("/api/v1/categories"),
     apiGet<Collection[]>("/api/v1/collections"),
@@ -25,6 +26,11 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-[#FAFAFA] text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-amber-500/20 selection:text-amber-900 dark:selection:text-amber-300">
+      {notice === "staff-dashboard" && (
+        <div role="status" className="mx-auto mt-4 max-w-7xl rounded-xl border border-border bg-card p-4 text-sm text-card-foreground">
+          This area is for store staff. You’re signed in as a customer; visit <Link href="/account" className="font-semibold underline">My Account</Link> instead.
+        </div>
+      )}
       {/* HERO SECTION: Deep Obsidian & Warm Amber Luxury Palette */}
       <section className="relative overflow-hidden bg-zinc-950 text-white border-b border-zinc-800/60">
         {/* Subtle Ambient Glow & Architectural Grid */}

@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("home renders seeded content", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Shop smart. Delivered across Bangladesh." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Categories" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Curated luxury. Delivered to your doorstep." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Shop by Category" })).toBeVisible();
 });
 
 test("shop filters and product route render", async ({ page }) => {

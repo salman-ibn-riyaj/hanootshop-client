@@ -80,13 +80,13 @@ export default function CheckoutPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-zinc-200/90 bg-white px-3.5 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-amber-400";
+    "w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20";
 
   const sectionCardClass =
-    "overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-[0_2px_10px_-4px_rgba(0,0,0,0.04)] dark:border-zinc-800 dark:bg-zinc-900/70";
+    "overflow-hidden rounded-2xl border border-border bg-card shadow-sm";
 
   return (
-    <main className="min-h-screen bg-[#FAFAFA] p-4 text-zinc-900 transition-colors duration-300 sm:p-6 lg:p-8 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="min-h-screen bg-background p-4 text-foreground transition-colors duration-300 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl space-y-8">
         {/* HEADER */}
         <header className="flex flex-col justify-between gap-4 border-b border-zinc-200/80 pb-6 sm:flex-row sm:items-end dark:border-zinc-800">
@@ -94,7 +94,7 @@ export default function CheckoutPage() {
             <span className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               Complete Purchase
             </span>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Checkout
             </h1>
           </div>

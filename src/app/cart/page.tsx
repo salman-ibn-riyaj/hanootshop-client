@@ -12,7 +12,7 @@ export default function CartPage() {
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <main className="min-h-screen bg-[#FAFAFA] p-4 text-zinc-900 transition-colors duration-300 sm:p-6 lg:p-8 dark:bg-zinc-950 dark:text-zinc-100">
+    <main className="min-h-screen bg-background p-4 text-foreground transition-colors duration-300 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl space-y-8">
         {/* HEADER */}
         <header className="flex flex-col justify-between gap-4 border-b border-zinc-200/80 pb-6 sm:flex-row sm:items-end dark:border-zinc-800">
@@ -20,7 +20,7 @@ export default function CartPage() {
             <span className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
               Shopping Bag
             </span>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Your cart
             </h1>
           </div>
@@ -138,7 +138,7 @@ export default function CartPage() {
               <div className="border-b border-zinc-100 bg-zinc-50/70 px-5 py-3.5 dark:border-zinc-800/80 dark:bg-zinc-900">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  <strong className="text-sm font-bold tracking-tight text-zinc-900 dark:text-amber-300">
+                  <strong className="text-sm font-bold tracking-tight text-foreground">
                     Order summary
                   </strong>
                 </div>

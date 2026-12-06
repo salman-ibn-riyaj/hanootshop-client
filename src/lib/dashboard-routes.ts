@@ -6,7 +6,7 @@ type DashboardResource = "orders" | "customers" | "reviews" | "analytics" | "col
 export async function redirectLegacyDashboardResource(resource: DashboardResource): Promise<never> {
   const role = await getSessionRole();
   if (!role) redirect("/login");
-  if (role === "user") redirect("/account");
+  if (role === "user") redirect("/?notice=staff-dashboard");
 
   if (resource === "orders" || resource === "customers") {
     if (role === "agent") redirect(`/dashboard/agent/${resource}`);

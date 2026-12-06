@@ -7,7 +7,7 @@ type Order = { id: string; orderNo: string; status: string; paymentStatus: strin
 const accountLinks = [
   ["Orders", "/account/orders"],
   ["Addresses", "/account/addresses"],
-  ["Wishlist", "/wishlist"],
+  ["Wishlist", "/account/wishlist"],
   ["My reviews", "/account/reviews"],
   ["Profile", "/account/profile"],
   ["Security", "/account/security"],

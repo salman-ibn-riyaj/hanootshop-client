@@ -7,6 +7,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ success: false, message: "Invalid secret" }, { status: 401 });
   }
   const path = request.nextUrl.searchParams.get("path") ?? "/";
-  revalidatePath(path);
+  const type = request.nextUrl.searchParams.get("type");
+  if (type === "page" || type === "layout") revalidatePath(path, type);
+  else revalidatePath(path);
   return NextResponse.json({ success: true, data: { path } });
 }

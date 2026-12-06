@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getSessionRole } from "@/lib/dashboard";
 
 const roleRoutes: Record<string, string> = {
-  user: "/account",
+  user: "/",
   moderator: "/dashboard/moderator",
   agent: "/dashboard/agent",
   admin: "/dashboard/admin",
