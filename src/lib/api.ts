@@ -11,7 +11,8 @@ export type ApiResponse<T> = {
 };
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<ApiResponse<T>> {
-  const response = await fetch(path, {
+  const apiProxyTarget = process.env.API_PROXY_TARGET ?? "http://localhost:5000";
+  const response = await fetch(new URL(path, apiProxyTarget), {
     ...init,
     cache: init?.cache ?? "no-store",
   });
