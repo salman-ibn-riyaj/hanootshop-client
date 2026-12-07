@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getAuthSession, isAuthSessionCookieName } from "@/lib/server-session";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const protectedPaths = ["/account", "/dashboard"];
   const needsProtection = protectedPaths.some((path) => request.nextUrl.pathname.startsWith(path));
   if (!needsProtection) return NextResponse.next();
 
-  const hasSession = request.cookies
+  const hasSessionCookie = request.cookies
     .getAll()
-    .some((cookie) => cookie.name.includes("session_token") || cookie.name.includes("session"));
+    .some((cookie) => isAuthSessionCookieName(cookie.name));
 
-  if (!hasSession) {
+  const session = hasSessionCookie
+    ? await getAuthSession(request.headers.get("cookie") ?? "")
+    : null;
+  if (!session?.user) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", request.nextUrl.pathname);
     return NextResponse.redirect(loginUrl);

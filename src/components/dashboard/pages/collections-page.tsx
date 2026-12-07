@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 type Collection = { id: string; name: string; slug: string; isActive: boolean };
-const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 export default function CollectionsAdminPage() {
   const pathname = usePathname();
@@ -19,7 +18,7 @@ export default function CollectionsAdminPage() {
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/collections`, { credentials: "include" });
+      const response = await fetch(`/api/v1/admin/collections`, { credentials: "include" });
       const result = await response.json() as { data?: Collection[]; message?: string };
       if (!response.ok) throw new Error(result.message ?? "Could not load collections");
       setCollections(result.data ?? []);
@@ -39,7 +38,7 @@ export default function CollectionsAdminPage() {
     setError("");
     try {
       const slug = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-      const response = await fetch(`${apiBase}/api/v1/admin/collections`, {
+      const response = await fetch(`/api/v1/admin/collections`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -61,7 +60,7 @@ export default function CollectionsAdminPage() {
     setDeletingId(collection.id);
     setError("");
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/collections/${collection.id}`, { method: "DELETE", credentials: "include" });
+      const response = await fetch(`/api/v1/admin/collections/${collection.id}`, { method: "DELETE", credentials: "include" });
       const result = await response.json() as { message?: string };
       if (!response.ok) throw new Error(result.message ?? "Could not delete collection");
       await load();

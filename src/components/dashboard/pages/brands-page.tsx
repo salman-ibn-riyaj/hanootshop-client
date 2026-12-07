@@ -12,7 +12,7 @@ export default function BrandsAdminPage() {
 
   async function load() {
     try {
-      const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/brands`);
+      const r = await fetch(`/api/v1/brands`);
       const j = (await r.json()) as { data: Item[] };
       setItems(j.data ?? []);
     } finally {
@@ -32,7 +32,7 @@ export default function BrandsAdminPage() {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/admin/brands`, {
+      await fetch(`/api/v1/admin/brands`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

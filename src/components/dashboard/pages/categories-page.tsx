@@ -13,7 +13,7 @@ export default function CategoriesAdminPage() {
   async function load() {
     try {
       const r = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/categories`
+        `/api/v1/categories`
       );
       const j = (await r.json()) as { data: Item[] };
       setItems(j.data ?? []);
@@ -35,7 +35,7 @@ export default function CategoriesAdminPage() {
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
       await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/admin/categories`,
+        `/api/v1/admin/categories`,
         {
           method: "POST",
           credentials: "include",

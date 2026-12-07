@@ -46,9 +46,7 @@ export default function CheckoutPage() {
     };
 
     try {
-      const baseUrl =
-        process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-      const response = await fetch(`${baseUrl}/api/v1/orders`, {
+      const response = await fetch(`/api/v1/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

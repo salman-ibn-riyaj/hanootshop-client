@@ -12,19 +12,11 @@ export default function InventoryPage() {
 
   useEffect(() => {
     let active = true;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
     const load = async () => {
-      if (!baseUrl) {
-        if (active) {
-          setError("Inventory API is not configured.");
-          setLoading(false);
-        }
-        return;
-      }
 
       try {
-        const r = await fetch(`${baseUrl}/api/v1/admin/analytics`, {
+        const r = await fetch(`/api/v1/admin/analytics`, {
           credentials: "include",
         });
         const j = (await r.json()) as {
@@ -56,12 +48,10 @@ export default function InventoryPage() {
   }, []);
 
   async function save(id: string, stock: number) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) return;
 
     setSavingId(id);
     try {
-      await fetch(`${baseUrl}/api/v1/admin/inventory/${id}`, {
+      await fetch(`/api/v1/admin/inventory/${id}`, {
         method: "PATCH",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

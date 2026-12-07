@@ -19,9 +19,7 @@ export function AccountOverview() {
 
   useEffect(() => {
     void Promise.resolve().then(async () => {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!baseUrl) return setError("Account API is not configured.");
-      const response = await fetch(`${baseUrl}/api/v1/account/orders`, { credentials: "include" });
+      const response = await fetch(`/api/v1/account/orders`, { credentials: "include" });
       const result = await response.json() as { data?: Order[]; message?: string };
       if (!response.ok) throw new Error(result.message ?? "Unable to load your orders.");
       setOrders(result.data ?? []);

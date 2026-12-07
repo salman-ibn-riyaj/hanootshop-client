@@ -11,8 +11,7 @@ export type ApiResponse<T> = {
 };
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<ApiResponse<T>> {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-  const response = await fetch(`${baseUrl}${path}`, {
+  const response = await fetch(path, {
     ...init,
     cache: init?.cache ?? "no-store",
   });

@@ -13,12 +13,6 @@ const roleRoutes: Record<string, string> = {
   superadmin: "/dashboard/superadmin",
 };
 
-function safeLocalPath(path: string | null) {
-  if (!path) return "/";
-  const resolved = new URL(path, window.location.origin);
-  return resolved.origin === window.location.origin ? `${resolved.pathname}${resolved.search}${resolved.hash}` : "/";
-}
-
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -38,7 +32,7 @@ export default function LoginPage() {
       const stored = JSON.parse(localStorage.getItem("hanoot-guest-cart") ?? "{}") as { state?: { items?: Array<{ variantId: string; quantity: number }> } };
       const items = stored.state?.items ?? [];
       if (items.length > 0) {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}/api/v1/cart/merge`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
+        const response = await fetch(`/api/v1/cart/merge`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
         if (!response.ok) {
           const mergeResult = await response.json() as { message?: string };
           throw new Error(mergeResult.message ?? "The server rejected the guest cart.");
@@ -49,14 +43,15 @@ export default function LoginPage() {
       cartMergeError = mergeError instanceof Error ? mergeError.message : "The guest cart could not be merged.";
     }
     const sessionResult = await authClient.getSession();
-    const role = sessionResult.data?.user.role ?? "user";
-    const params = new URLSearchParams(window.location.search);
-    const destination = role === "user"
-      ? safeLocalPath(params.get("callbackUrl") ?? params.get("next"))
-      : roleRoutes[role] ?? "/";
+    if (sessionResult.error || !sessionResult.data?.user) {
+      setError("Signed in, but the session could not be verified. Please try again.");
+      return;
+    }
+    const role = sessionResult.data.user.role ?? "user";
+    const destination = roleRoutes[role] ?? "/";
     if (cartMergeError) window.alert(`Signed in, but the guest cart could not be merged: ${cartMergeError}`);
-    router.replace(destination);
     router.refresh();
+    router.replace(destination);
   }
 
   return (

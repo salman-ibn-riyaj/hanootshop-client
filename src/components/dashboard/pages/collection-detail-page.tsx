@@ -7,7 +7,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Product = { id: string; name: string; slug: string; basePrice: string; salePrice: string | null; status: string; stock?: number; variants?: Array<{ stock: number }>; images?: Array<{ url: string; alt: string | null }> };
 type Collection = { id: string; name: string; slug: string; description: string | null; bannerImage: string | null; isFeatured: boolean; isActive: boolean; sortOrder: number; products: Product[] };
-const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 async function read<T>(response: Response): Promise<T> {
   const result = await response.json() as { data?: T; message?: string };
@@ -45,8 +44,8 @@ export function CollectionDetailPage({ collectionId }: Readonly<{ collectionId: 
     setError("");
     try {
       const [detail, allProducts] = await Promise.all([
-        fetch(`${apiBase}/api/v1/admin/collections/${collectionId}`, { credentials: "include" }).then(read<Collection>),
-        fetch(`${apiBase}/api/v1/admin/products`, { credentials: "include" }).then(read<Product[]>),
+        fetch(`/api/v1/admin/collections/${collectionId}`, { credentials: "include" }).then(read<Collection>),
+        fetch(`/api/v1/admin/products`, { credentials: "include" }).then(read<Product[]>),
       ]);
       setCollection(detail);
       setProducts(allProducts);
@@ -72,7 +71,7 @@ export function CollectionDetailPage({ collectionId }: Readonly<{ collectionId: 
     setError("");
     setNotice("");
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/collections/${collectionId}`, {
+      const response = await fetch(`/api/v1/admin/collections/${collectionId}`, {
         method: "PUT",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -94,7 +93,7 @@ export function CollectionDetailPage({ collectionId }: Readonly<{ collectionId: 
     setError("");
     setNotice("");
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/collections/${collectionId}/products`, {
+      const response = await fetch(`/api/v1/admin/collections/${collectionId}/products`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -113,7 +112,7 @@ export function CollectionDetailPage({ collectionId }: Readonly<{ collectionId: 
   async function detachProduct(product: Product) {
     if (!window.confirm(`Remove "${product.name}" from this collection? The product will not be deleted.`)) return;
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/collections/${collectionId}/products/${product.id}`, { method: "DELETE", credentials: "include" });
+      const response = await fetch(`/api/v1/admin/collections/${collectionId}/products/${product.id}`, { method: "DELETE", credentials: "include" });
       await read(response);
       setNotice("Product removed from collection.");
       await load();

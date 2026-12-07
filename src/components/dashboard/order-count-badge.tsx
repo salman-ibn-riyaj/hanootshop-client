@@ -9,13 +9,8 @@ export function OrderCountBadge() {
   useEffect(() => {
     let active = true;
     const load = async () => {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!baseUrl) {
-        if (active) setUnavailable(true);
-        return;
-      }
       try {
-        const response = await fetch(`${baseUrl}/api/v1/admin/dashboard-summary`, {
+        const response = await fetch(`/api/v1/admin/dashboard-summary`, {
           credentials: "include",
         });
         const result = (await response.json()) as {

@@ -112,7 +112,6 @@ const productFormSchema = z.object({
   images: z.array(z.object({ url: z.string().url() })).min(1, "Upload at least one product image"),
 });
 
-const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 function makeSlug(value: string) {
   return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -205,16 +204,16 @@ export function ProductForm({ productId }: Readonly<{ productId?: string }>) {
     async function load() {
       try {
         const [categoryRows, brandRows, collectionRows] = await Promise.all([
-          fetch(`${apiBase}/api/v1/categories`).then(responseData<CatalogOption[]>),
-          fetch(`${apiBase}/api/v1/brands`).then(responseData<CatalogOption[]>),
-          fetch(`${apiBase}/api/v1/admin/collections`, { credentials: "include" }).then(responseData<CatalogOption[]>),
+          fetch(`/api/v1/categories`).then(responseData<CatalogOption[]>),
+          fetch(`/api/v1/brands`).then(responseData<CatalogOption[]>),
+          fetch(`/api/v1/admin/collections`, { credentials: "include" }).then(responseData<CatalogOption[]>),
         ]);
         if (!active) return;
         setCategories(categoryRows);
         setBrands(brandRows);
         setCollections(collectionRows);
         if (productId) {
-          const product = await fetch(`${apiBase}/api/v1/admin/products/${productId}`, { credentials: "include" }).then(responseData<ProductData>);
+          const product = await fetch(`/api/v1/admin/products/${productId}`, { credentials: "include" }).then(responseData<ProductData>);
           if (!active) return;
           const formatted = formatProduct(product);
           setFields(initialFields(product));
@@ -248,7 +247,7 @@ export function ProductForm({ productId }: Readonly<{ productId?: string }>) {
     setError("");
     const uploaded: ProductImage[] = [];
     try {
-      const signature = await fetch(`${apiBase}/api/v1/admin/upload/signature`, { method: "POST", credentials: "include" }).then(responseData<{ timestamp: number; folder: string; signature: string; cloudName: string; apiKey: string }>);
+      const signature = await fetch(`/api/v1/admin/upload/signature`, { method: "POST", credentials: "include" }).then(responseData<{ timestamp: number; folder: string; signature: string; cloudName: string; apiKey: string }>);
       for (const file of files) {
         const body = new FormData();
         body.set("file", file);
@@ -319,7 +318,7 @@ export function ProductForm({ productId }: Readonly<{ productId?: string }>) {
       stockQuantity: Number(fields.stockQuantity),
     };
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/products${productId ? `/${productId}` : ""}`, {
+      const response = await fetch(`/api/v1/admin/products${productId ? `/${productId}` : ""}`, {
         method: productId ? "PUT" : "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

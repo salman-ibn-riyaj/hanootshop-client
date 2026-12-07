@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 type Product = { id: string; name: string; slug: string; basePrice: string; salePrice: string | null; image?: { url: string; alt?: string | null } | null };
-const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 export default function AccountWishlistPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -13,7 +12,7 @@ export default function AccountWishlistPage() {
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch(`${apiBase}/api/v1/account/wishlist`, { credentials: "include" });
+      const response = await fetch(`/api/v1/account/wishlist`, { credentials: "include" });
       const result = await response.json() as { data?: Product[]; message?: string };
       if (!response.ok) throw new Error(result.message ?? "Could not load wishlist");
       setProducts(result.data ?? []);
@@ -26,7 +25,7 @@ export default function AccountWishlistPage() {
 
   async function remove(productId: string) {
     try {
-      const response = await fetch(`${apiBase}/api/v1/wishlist/${productId}`, { method: "DELETE", credentials: "include" });
+      const response = await fetch(`/api/v1/wishlist/${productId}`, { method: "DELETE", credentials: "include" });
       if (!response.ok) throw new Error("Could not remove item from wishlist");
       setProducts((current) => current.filter((product) => product.id !== productId));
     } catch (removeError) {

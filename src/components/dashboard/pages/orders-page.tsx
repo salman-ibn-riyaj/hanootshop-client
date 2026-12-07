@@ -77,18 +77,13 @@ export default function AdminOrdersPage() {
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) {
-      setError("Dashboard API is not configured.");
-      return;
-    }
     const params = new URLSearchParams();
     if (search.trim()) params.set("search", search.trim());
     if (status) params.set("status", status);
     if (paymentMethod) params.set("paymentMethod", paymentMethod);
     if (from) params.set("from", from);
     if (to) params.set("to", `${to}T23:59:59.999`);
-    const response = await fetch(`${baseUrl}/api/v1/admin/orders?${params}`, {
+    const response = await fetch(`/api/v1/admin/orders?${params}`, {
       credentials: "include",
     });
     const result = (await response.json()) as {
@@ -110,9 +105,7 @@ export default function AdminOrdersPage() {
   }, [load]);
 
   async function showDetails(id: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) return setError("Dashboard API is not configured.");
-    const response = await fetch(`${baseUrl}/api/v1/admin/orders/${id}`, {
+    const response = await fetch(`/api/v1/admin/orders/${id}`, {
       credentials: "include",
     });
     const result = (await response.json()) as {
@@ -125,10 +118,8 @@ export default function AdminOrdersPage() {
   }
 
   async function update(id: string, nextStatus: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) return setError("Dashboard API is not configured.");
     const response = await fetch(
-      `${baseUrl}/api/v1/admin/orders/${id}/status`,
+      `/api/v1/admin/orders/${id}/status`,
       {
         method: "PATCH",
         credentials: "include",
@@ -146,9 +137,7 @@ export default function AdminOrdersPage() {
   }
 
   async function addNote(id: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) return setError("Dashboard API is not configured.");
-    const response = await fetch(`${baseUrl}/api/v1/admin/orders/${id}/notes`, {
+    const response = await fetch(`/api/v1/admin/orders/${id}/notes`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
@@ -164,10 +153,8 @@ export default function AdminOrdersPage() {
   }
 
   async function assignCourier(id: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) return setError("Dashboard API is not configured.");
     const response = await fetch(
-      `${baseUrl}/api/v1/admin/orders/${id}/courier`,
+      `/api/v1/admin/orders/${id}/courier`,
       {
         method: "PATCH",
         credentials: "include",

@@ -21,17 +21,11 @@ export default function StaffPage() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   async function load() {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) {
-      setError("Dashboard API is not configured.");
-      setLoading(false);
-      return;
-    }
 
     try {
       const [customerResponse, sessionResponse] = await Promise.all([
-        fetch(`${baseUrl}/api/v1/admin/customers`, { credentials: "include" }),
-        fetch(`${baseUrl}/api/v1/me`, { credentials: "include" }),
+        fetch(`/api/v1/admin/customers`, { credentials: "include" }),
+        fetch(`/api/v1/me`, { credentials: "include" }),
       ]);
 
       const customerResult = (await customerResponse.json()) as {
@@ -82,7 +76,7 @@ export default function StaffPage() {
     setError("");
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/admin/staff/${id}/role`,
+        `/api/v1/admin/staff/${id}/role`,
         {
           method: "PATCH",
           credentials: "include",
@@ -114,7 +108,7 @@ export default function StaffPage() {
     setError("");
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/admin/users/${customer.id}/ban`,
+        `/api/v1/admin/users/${customer.id}/ban`,
         {
           method: "PATCH",
           credentials: "include",

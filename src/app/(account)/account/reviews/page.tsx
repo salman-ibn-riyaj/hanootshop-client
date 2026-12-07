@@ -18,9 +18,7 @@ export default function AccountReviewsPage() {
 
   useEffect(() => {
     void Promise.resolve().then(async () => {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!baseUrl) return setError("Account API is not configured.");
-      const response = await fetch(`${baseUrl}/api/v1/account/reviews`, { credentials: "include" });
+      const response = await fetch(`/api/v1/account/reviews`, { credentials: "include" });
       const result = await response.json() as { data?: Review[]; message?: string };
       if (!response.ok) throw new Error(result.message ?? "Unable to load your reviews.");
       setReviews(result.data ?? []);

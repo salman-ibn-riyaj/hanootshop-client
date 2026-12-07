@@ -8,12 +8,11 @@ export function WishlistButton({ productId, className = "" }: { productId: strin
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState("");
   async function toggle() {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
     setMessage("");
     try {
       const response = saved
-        ? await fetch(`${baseUrl}/api/v1/wishlist/${productId}`, { method: "DELETE", credentials: "include" })
-        : await fetch(`${baseUrl}/api/v1/wishlist`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId }) });
+        ? await fetch(`/api/v1/wishlist/${productId}`, { method: "DELETE", credentials: "include" })
+        : await fetch(`/api/v1/wishlist`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ productId }) });
       if (response.ok) setSaved((value) => !value);
       else if (response.status === 401) {
         setMessage("Sign in to save items.");

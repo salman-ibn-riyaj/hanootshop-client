@@ -14,19 +14,11 @@ export default function WishlistPage() {
 
   useEffect(() => {
     let active = true;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
     const load = async () => {
-      if (!baseUrl) {
-        if (active) {
-          setError("Wishlist API is not configured.");
-          setLoading(false);
-        }
-        return;
-      }
 
       try {
-        const response = await fetch(`${baseUrl}/api/v1/wishlist`, {
+        const response = await fetch(`/api/v1/wishlist`, {
           credentials: "include",
         });
         const result = (await response.json()) as {

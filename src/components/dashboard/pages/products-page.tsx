@@ -17,7 +17,6 @@ type Product = {
   variants?: Array<{ stock: number }>;
 };
 
-const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 export default function ProductsAdminPage() {
   const pathname = usePathname();
@@ -31,7 +30,7 @@ export default function ProductsAdminPage() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/products${search ? `?search=${encodeURIComponent(search)}` : ""}`, { credentials: "include" });
+      const response = await fetch(`/api/v1/admin/products${search ? `?search=${encodeURIComponent(search)}` : ""}`, { credentials: "include" });
       const result = await response.json() as { data?: Product[]; message?: string };
       if (!response.ok) throw new Error(result.message ?? "Could not load products");
       setProducts(result.data ?? []);
@@ -48,7 +47,7 @@ export default function ProductsAdminPage() {
     if (!window.confirm(`Delete "${product.name}"? Products in past orders will be archived instead.`)) return;
     setDeletingId(product.id);
     try {
-      const response = await fetch(`${apiBase}/api/v1/admin/products/${product.id}`, { method: "DELETE", credentials: "include" });
+      const response = await fetch(`/api/v1/admin/products/${product.id}`, { method: "DELETE", credentials: "include" });
       const result = await response.json() as { message?: string };
       if (!response.ok) throw new Error(result.message ?? "Could not delete product");
       await load();

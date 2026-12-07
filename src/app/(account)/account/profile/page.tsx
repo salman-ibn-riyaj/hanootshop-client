@@ -8,8 +8,7 @@ export default function ProfilePage() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    void fetch(`${baseUrl}/api/v1/account/profile`, { credentials: "include" })
+    void fetch(`/api/v1/account/profile`, { credentials: "include" })
       .then((response) => response.json())
       .then((result: { data?: { name?: string; phone?: string } }) => {
         setName(result.data?.name ?? "");
@@ -19,8 +18,7 @@ export default function ProfilePage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    const response = await fetch(`${baseUrl}/api/v1/account/profile`, { method: "PATCH", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone: phone || undefined }) });
+    const response = await fetch(`/api/v1/account/profile`, { method: "PATCH", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone: phone || undefined }) });
     setMessage(response.ok ? "Profile saved." : "Could not save profile.");
   }
 

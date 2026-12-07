@@ -9,8 +9,7 @@ export default function AddressesPage() {
   const [form, setForm] = useState({ name: "", phone: "", division: "", district: "", upazila: "", addressLine: "", isDefault: false });
 
   async function load() {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    const response = await fetch(`${baseUrl}/api/v1/account/addresses`, { credentials: "include" });
+    const response = await fetch(`/api/v1/account/addresses`, { credentials: "include" });
     const result = await response.json() as { data: Address[] };
     setAddresses(result.data ?? []);
   }
@@ -19,15 +18,13 @@ export default function AddressesPage() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    await fetch(`${baseUrl}/api/v1/account/addresses`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
+    await fetch(`/api/v1/account/addresses`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
     await load();
   }
 
   async function remove(id: string) {
     if (!window.confirm("Delete this address?")) return;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    await fetch(`${baseUrl}/api/v1/account/addresses/${id}`, { method: "DELETE", credentials: "include" });
+    await fetch(`/api/v1/account/addresses/${id}`, { method: "DELETE", credentials: "include" });
     await load();
   }
 

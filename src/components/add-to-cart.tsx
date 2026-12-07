@@ -34,7 +34,7 @@ export function AddToCart({ variantId, productId, name, price, stock = 0, allowB
           const requestedQuantity = allowBackorder ? quantity : Math.min(quantity, stock);
           add({ variantId, productId, name, price, quantity: requestedQuantity });
           if (session) {
-            void fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"}/api/v1/cart/items`, {
+            void fetch(`/api/v1/cart/items`, {
               method: "POST",
               credentials: "include",
               headers: { "Content-Type": "application/json" },

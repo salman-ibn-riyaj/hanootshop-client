@@ -10,12 +10,7 @@ export function ProductReviews({ productId }: Readonly<{ productId: string }>) {
 
   useEffect(() => {
     void Promise.resolve().then(async () => {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!baseUrl) {
-        setMessage("Review service is not configured.");
-        return;
-      }
-      const response = await fetch(`${baseUrl}/api/v1/reviews?productId=${encodeURIComponent(productId)}`);
+      const response = await fetch(`/api/v1/reviews?productId=${encodeURIComponent(productId)}`);
       const result = await response.json() as { data?: Review[] };
       if (response.ok) setReviews(result.data ?? []);
     }).catch(() => setMessage("Unable to load reviews."));
@@ -24,9 +19,7 @@ export function ProductReviews({ productId }: Readonly<{ productId: string }>) {
   async function report(reviewId: string) {
     const reason = window.prompt("Why are you reporting this review?");
     if (!reason) return;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) return setMessage("Review service is not configured.");
-    const response = await fetch(`${baseUrl}/api/v1/reviews/${reviewId}/report`, {
+    const response = await fetch(`/api/v1/reviews/${reviewId}/report`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },

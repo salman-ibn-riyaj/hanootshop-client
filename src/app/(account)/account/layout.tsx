@@ -1,26 +1,14 @@
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SignOutButton } from "@/components/sign-out-button";
+import { getAuthSession } from "@/lib/server-session";
 
 export default async function AccountLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const cookieStore = await cookies();
-  const headerStore = await headers();
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-  if (!apiUrl) redirect("/login");
-
-  const response = await fetch(`${apiUrl}/api/auth/get-session`, {
-    headers: {
-      cookie: cookieStore.toString(),
-      "user-agent": headerStore.get("user-agent") ?? "",
-    },
-    cache: "no-store",
-  });
-  if (!response.ok) redirect("/login");
-
-  const session = (await response.json()) as unknown;
-  if (!session) redirect("/login");
+  const session = await getAuthSession(cookieStore.toString());
+  if (!session?.user) redirect("/login");
   return (
     <>
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background px-4 py-3 text-foreground">

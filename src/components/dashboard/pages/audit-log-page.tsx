@@ -56,19 +56,11 @@ export default function AuditLogPage() {
 
   useEffect(() => {
     let active = true;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
     const load = async () => {
-      if (!baseUrl) {
-        if (active) {
-          setError("Audit log API is not configured.");
-          setLoading(false);
-        }
-        return;
-      }
 
       try {
-        const response = await fetch(`${baseUrl}/api/v1/admin/audit-log`, {
+        const response = await fetch(`/api/v1/admin/audit-log`, {
           credentials: "include",
         });
         const result = (await response.json()) as {

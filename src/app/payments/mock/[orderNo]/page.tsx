@@ -7,8 +7,7 @@ export default function MockPaymentPage() {
   const params = useParams<{ orderNo: string }>();
   const [message, setMessage] = useState("");
   async function action(value: "success" | "fail" | "cancel") {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    const response = await fetch(`${baseUrl}/api/v1/payments/mock/${encodeURIComponent(params.orderNo)}/${value}`, { method: "POST" });
+    const response = await fetch(`/api/v1/payments/mock/${encodeURIComponent(params.orderNo)}/${value}`, { method: "POST" });
     const result = await response.json() as { success: boolean; data?: { paymentStatus: string } };
     setMessage(result.success ? `Payment ${result.data?.paymentStatus}` : "Payment could not be updated");
   }

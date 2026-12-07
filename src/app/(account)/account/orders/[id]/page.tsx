@@ -10,14 +10,12 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
   useEffect(() => { void params.then(({ id }) => setOrderId(id)); }, [params]);
   useEffect(() => {
     if (!orderId) return;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    void fetch(`${baseUrl}/api/v1/account/orders/${orderId}`, { credentials: "include" }).then((response) => response.json()).then((result: { data: OrderDetail }) => setOrder(result.data));
+    void fetch(`/api/v1/account/orders/${orderId}`, { credentials: "include" }).then((response) => response.json()).then((result: { data: OrderDetail }) => setOrder(result.data));
   }, [orderId]);
 
   async function cancel() {
     if (!order || !window.confirm("Cancel this pending order?")) return;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    await fetch(`${baseUrl}/api/v1/account/orders/${order.id}/cancel`, { method: "POST", credentials: "include" });
+    await fetch(`/api/v1/account/orders/${order.id}/cancel`, { method: "POST", credentials: "include" });
     window.location.reload();
   }
 

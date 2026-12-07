@@ -28,17 +28,11 @@ export default function ReviewsPage() {
   const [processingId, setProcessingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) {
-      setError("Dashboard API is not configured.");
-      setLoading(false);
-      return;
-    }
 
     try {
       const [reviewResponse, reportResponse] = await Promise.all([
-        fetch(`${baseUrl}/api/v1/admin/reviews`, { credentials: "include" }),
-        fetch(`${baseUrl}/api/v1/admin/reports`, { credentials: "include" }),
+        fetch(`/api/v1/admin/reviews`, { credentials: "include" }),
+        fetch(`/api/v1/admin/reports`, { credentials: "include" }),
       ]);
       const reviewResult = (await reviewResponse.json()) as {
         data?: Review[];
@@ -76,8 +70,7 @@ export default function ReviewsPage() {
   async function updateReview(id: string, status: "approved" | "hidden") {
     setProcessingId(id);
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
-      const response = await fetch(`${baseUrl}/api/v1/admin/reviews/${id}`, {
+      const response = await fetch(`/api/v1/admin/reviews/${id}`, {
         method: "PATCH",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -101,8 +94,7 @@ export default function ReviewsPage() {
     if (!window.confirm("Permanently delete this review?")) return;
     setProcessingId(id);
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
-      const response = await fetch(`${baseUrl}/api/v1/admin/reviews/${id}`, {
+      const response = await fetch(`/api/v1/admin/reviews/${id}`, {
         method: "DELETE",
         credentials: "include",
       });
@@ -123,8 +115,7 @@ export default function ReviewsPage() {
   async function resolveReport(id: string, status: "resolved" | "dismissed") {
     setProcessingId(id);
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
-      const response = await fetch(`${baseUrl}/api/v1/admin/reports/${id}`, {
+      const response = await fetch(`/api/v1/admin/reports/${id}`, {
         method: "PATCH",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

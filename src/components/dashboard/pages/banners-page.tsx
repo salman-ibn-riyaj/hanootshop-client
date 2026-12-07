@@ -20,20 +20,12 @@ export default function BannersPage() {
 
   async function create(e: React.FormEvent) {
     e.preventDefault();
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    if (!baseUrl) {
-      setStatus({
-        type: "error",
-        message: "API endpoint is not configured.",
-      });
-      return;
-    }
 
     setSubmitting(true);
     setStatus(null);
 
     try {
-      const response = await fetch(`${baseUrl}/api/v1/admin/banners`, {
+      const response = await fetch(`/api/v1/admin/banners`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

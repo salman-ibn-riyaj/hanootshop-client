@@ -16,11 +16,10 @@ export default function AnalyticsPage() {
 
   useEffect(() => {
     let active = true;
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
     const load = async () => {
       try {
-        const response = await fetch(`${baseUrl}/api/v1/admin/analytics`, {
+        const response = await fetch(`/api/v1/admin/analytics`, {
           credentials: "include",
         });
         const result = (await response.json()) as {

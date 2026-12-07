@@ -11,8 +11,7 @@ export default function TrackOrderPage() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-    const response = await fetch(`${baseUrl}/api/v1/orders/track?orderNo=${encodeURIComponent(orderNo)}&phone=${encodeURIComponent(phone)}`);
+    const response = await fetch(`/api/v1/orders/track?orderNo=${encodeURIComponent(orderNo)}&phone=${encodeURIComponent(phone)}`);
     const data = await response.json() as { success: boolean; data?: { status: string; paymentStatus: string }; message?: string };
     if (!data.success || !data.data) {
       setResult(null);
